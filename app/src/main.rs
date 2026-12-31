@@ -56,14 +56,25 @@ async fn main() -> Result<()> {
     let args = parse_args();
 
     let event_loop = EventLoop::<rpc::Event>::with_user_event();
-    let window = WindowBuilder::new()
+    let builder = WindowBuilder::new()
         .with_title(format!("Trilogy Save Editor - v{} by Karlitos", env!("CARGO_PKG_VERSION")))
         .with_window_icon(load_icon())
         .with_min_inner_size(LogicalSize::new(600, 300))
         .with_inner_size(LogicalSize::new(1000, 700))
         .with_visible(false)
-        .with_decorations(false)
-        .build(&event_loop)?;
+        .with_decorations(cfg!(target_os = "macos"));
+
+    // macOS: native frame and buttons, drawn over TSE's own title bar
+    #[cfg(target_os = "macos")]
+    let builder = {
+        use wry::application::platform::macos::WindowBuilderExtMacOS;
+        builder
+            .with_titlebar_transparent(true)
+            .with_title_hidden(true)
+            .with_fullsize_content_view(true)
+    };
+
+    let window = builder.build(&event_loop)?;
 
     let mut last_maximized_state = window.is_maximized();
 

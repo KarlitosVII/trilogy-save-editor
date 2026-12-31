@@ -51,6 +51,13 @@
         close.addEventListener("click", () => {
             window.rpc.notify("close");
         });
+        
+        // macOS: the native window buttons replace these
+        if (navigator.platform.startsWith("Mac")) {
+            for (const button of [minimize, maximize, close]) {
+                button.style.display = "none";
+            }
+        }
 
         // Show the window when initialized
         window.rpc.notify("init");
