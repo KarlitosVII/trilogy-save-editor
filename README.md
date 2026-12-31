@@ -3,6 +3,8 @@ A save editor for Mass Effect Trilogy (and Legendary), running natively on macOS
 
 This is an unofficial, modified version of [Trilogy Save Editor by Karlitos](https://github.com/KarlitosVII/trilogy-save-editor), who deserves all the credit for the editor itself.
 
+<img width="1920" height="1402" alt="Screenshot 2026-12-31 at 16 57 00" src="https://github.com/user-attachments/assets/f9736134-0b9b-41a8-997a-f213876645e8" />
+
 **What's different:** it uses a native Mac window, which stops the window border flashing rapidly on macOS. How saves are read and written hasn't been changed.
 
 **Tested with:** Mass Effect 3 (Legendary Edition) saves on an Apple Silicon Mac. Please back up your saves first. This version comes with no warranty, as set out in Articles 8 and 9 of the [licence](LICENSE.txt).
