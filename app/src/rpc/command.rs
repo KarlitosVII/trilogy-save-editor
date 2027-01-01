@@ -107,7 +107,10 @@ pub fn load_database(_: &RpcUtils, path: PathBuf) -> Result<RpcFile> {
         let bundled = std::env::current_exe()?.with_file_name("../Resources").join(&path);
         if bundled.exists() { bundled } else { path }
     };
-    
+
+    #[cfg(not(debug_assertions))]
+    let path = std::env::current_exe()?.parent().map(|parent| parent.join(&path)).unwrap_or(path);
+
     open_file(path)
 }
 
