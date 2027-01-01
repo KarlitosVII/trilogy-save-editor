@@ -54,7 +54,9 @@ cargo make release
 **What's different:** it uses a native Mac window, which stops the window toolbar flashing rapidly on MacOS. How saves are read and written has not been changed.
 
 **Tested with:** Mass Effect 3 (Legendary Edition) saves on an Apple Silicon Mac. Please back up your saves first. This version comes with no warranty, as set out in Articles 8 and 9 of the [licence](LICENSE.txt).
+
 <img width="1920" height="1402" alt="Screenshot 2026-12-31 at 16 57 00" src="https://github.com/user-attachments/assets/f9736134-0b9b-41a8-997a-f213876645e8" />
+
 You need the Xcode command line tools, [Homebrew](https://brew.sh), and Rosetta if your Mac has Apple Silicon.
 
 Use the versions below. Current Rust refuses to compile the version of `wasm-bindgen` this project depends on, and that version has no Apple Silicon download, so the Intel one is used.
@@ -105,7 +107,7 @@ cat > "$APP/Contents/Info.plist" <<'EOF'
     <key>CFBundleExecutable</key><string>trilogy-save-editor</string>
     <key>CFBundleIconFile</key><string>tse</string>
     <key>CFBundlePackageType</key><string>APPL</string>
-    <key>CFBundleShortVersionString</key><string>2.2.2</string>
+    <key>CFBundleShortVersionString</key><string>2.2.3</string>
     <key>NSHighResolutionCapable</key><true/>
 </dict>
 </plist>
