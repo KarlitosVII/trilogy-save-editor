@@ -1,16 +1,60 @@
-# Trilogy Save Editor for Mac
-A save editor for Mass Effect Trilogy (and Legendary), running natively on macOS without Wine.
+# Trilogy Save Editor
+A save editor for Mass Effect Trilogy (and Legendary)
 
-This is an unofficial, modified version of [Trilogy Save Editor by Karlitos](https://github.com/KarlitosVII/trilogy-save-editor), who deserves all the credit for the editor itself.
+![Screenshot](misc/screenshots/ME3_General.png)
 
-<img width="1920" height="1402" alt="Screenshot 2026-12-31 at 16 57 00" src="https://github.com/user-attachments/assets/f9736134-0b9b-41a8-997a-f213876645e8" />
+## Features
+This software is similar to Gibbed's save editors (and forks) but adds a lot of stuff.
 
-**What's different:** it uses a native Mac window, which stops the window border flashing rapidly on macOS. How saves are read and written hasn't been changed.
+- Support for the 2 Mass Effect Trilogies (Original and Legendary)
+- 100% of the saves can be edited (except ME1OT)
+- Thousands of plot flags
+- Bioware's plot database
+- Import / Export head morph
+- ME1LE inventory management
+- Multiple bonus powers for all games (except ME1OT)
+- Xbox 360 and PS4 support
+- Free (as freedom) and open-source software with [CeCILL license](https://en.wikipedia.org/wiki/CeCILL)
 
-**Tested with:** Mass Effect 3 (Legendary Edition) saves on an Apple Silicon Mac. Please back up your saves first. This version comes with no warranty, as set out in Articles 8 and 9 of the [licence](LICENSE.txt).
+## Frequently Asked Questions
+You can read the [FAQ here](https://github.com/KarlitosVII/trilogy-save-editor/wiki/Frequently-Asked-Questions).
 
+## Command line usage
+```
+USAGE:
+    trilogy_save_editor(.exe) [FLAGS] [SAVE]
+
+FLAGS:
+    -h, --help       Prints help information
+    -V, --version    Prints version information
+
+ARGS:
+    <SAVE>    Mass Effect save file
+```
+
+## Acknowledgments
+
+- The whole ME3Explorer team (https://github.com/ME3Explorer/ME3Explorer)
+- Gibbed (https://github.com/gibbed)
+- Bioware / EA (https://github.com/electronicarts/MELE_ModdingSupport)
+
+Without them I could not have done anything.
+
+## Compile from source
+
+```sh
+rustup target add wasm32-unknown-unknown
+npm install
+cargo install cargo-make
+cargo make release
+```
+***On a Mac, use [Building on a Mac](#building-on-a-mac) instead - This is an unofficial, modified version by [CarolinaJones](https://github.com/CarolinaJones/trilogy-save-editor-mac), of the  [Trilogy Save Editor by Karlitos](https://github.com/KarlitosVII/trilogy-save-editor) (Who deserves all the credit for the editor itself.)***
 ## Building on a Mac
 
+**What's different:** it uses a native Mac window, which stops the window toolbar flashing rapidly on MacOS. How saves are read and written has not been changed.
+
+**Tested with:** Mass Effect 3 (Legendary Edition) saves on an Apple Silicon Mac. Please back up your saves first. This version comes with no warranty, as set out in Articles 8 and 9 of the [licence](LICENSE.txt).
+<img width="1920" height="1402" alt="Screenshot 2026-12-31 at 16 57 00" src="https://github.com/user-attachments/assets/f9736134-0b9b-41a8-997a-f213876645e8" />
 You need the Xcode command line tools, [Homebrew](https://brew.sh), and Rosetta if your Mac has Apple Silicon.
 
 Use the versions below. Current Rust refuses to compile the version of `wasm-bindgen` this project depends on, and that version has no Apple Silicon download, so the Intel one is used.
@@ -74,56 +118,3 @@ You can then drag the app to your Applications folder.
 
 - The Open dialog can't look inside a Wine wrapper's `.app`. If your saves are in one, pass the save's path on the command line instead (see [Command line usage](#command-line-usage)).
 - The keyboard shortcuts for copy, paste and quit may not work, because the editor has no Mac menu bar.
-
----
-
-![Screenshot](misc/screenshots/ME3_General.png)
-
-## Features
-This software is similar to Gibbed's save editors (and forks) but adds a lot of stuff.
-
-- Support for the 2 Mass Effect Trilogies (Original and Legendary)
-- 100% of the saves can be edited (except ME1OT)
-- Thousands of plot flags
-- Bioware's plot database
-- Import / Export head morph
-- ME1LE inventory management
-- Multiple bonus powers for all games (except ME1OT)
-- Xbox 360 and PS4 support
-- Free (as freedom) and open-source software with [CeCILL license](https://en.wikipedia.org/wiki/CeCILL)
-
-## Frequently Asked Questions
-You can read the [FAQ here](https://github.com/KarlitosVII/trilogy-save-editor/wiki/Frequently-Asked-Questions).
-
-## Command line usage
-```
-USAGE:
-    trilogy_save_editor(.exe) [FLAGS] [SAVE]
-
-FLAGS:
-    -h, --help       Prints help information
-    -V, --version    Prints version information
-
-ARGS:
-    <SAVE>    Mass Effect save file
-```
-
-## Acknowledgments
-
-- The whole ME3Explorer team (https://github.com/ME3Explorer/ME3Explorer)
-- Gibbed (https://github.com/gibbed)
-- Bioware / EA (https://github.com/electronicarts/MELE_ModdingSupport)
-
-Without them I could not have done anything.
-
-
-## Compile from source (original instructions)
-
-On a Mac, use [Building on a Mac](#building-on-a-mac) instead.
-
-```sh
-rustup target add wasm32-unknown-unknown
-npm install
-cargo install cargo-make
-cargo make release
-```
