@@ -90,9 +90,10 @@ The `touch` matters when rebuilding: without it, Cargo doesn't notice that the i
 
 ```sh
 APP="Trilogy Save Editor.app"
+rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp target/release/trilogy-save-editor "$APP/Contents/MacOS/"
-cp -R databases "$APP/Contents/MacOS/"
+cp -R databases "$APP/Contents/Resources/"
 sips -s format icns misc/tse.png --out "$APP/Contents/Resources/tse.icns"
 cat > "$APP/Contents/Info.plist" <<'EOF'
 <?xml version="1.0" encoding="UTF-8"?>
@@ -109,6 +110,8 @@ cat > "$APP/Contents/Info.plist" <<'EOF'
 </dict>
 </plist>
 EOF
+codesign --force -s - "$APP"
+codesign --verify --strict --verbose=2 "$APP"
 open "$APP"
 ```
 
@@ -117,4 +120,3 @@ You can then drag the app to your Applications folder.
 ### Good to know
 
 - The Open dialog can't look inside a Wine wrapper's `.app`. If your saves are in one, pass the save's path on the command line instead (see [Command line usage](#command-line-usage)).
-- The keyboard shortcuts for copy, paste and quit may not work, because the editor has no Mac menu bar.
