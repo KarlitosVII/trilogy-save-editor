@@ -101,6 +101,13 @@ pub fn export_head_morph_dialog(utils: &RpcUtils) -> Result<Option<PathBuf>> {
 }
 
 pub fn load_database(_: &RpcUtils, path: PathBuf) -> Result<RpcFile> {
+    // macOS app: the databases live in Contents/Resources, not beside the program
+    #[cfg(target_os = "macos")]
+    let path = {
+        let bundled = std::env::current_exe()?.with_file_name("../Resources").join(&path);
+        if bundled.exists() { bundled } else { path }
+    };
+
     #[cfg(not(debug_assertions))]
     let path = std::env::current_exe()?.parent().map(|parent| parent.join(&path)).unwrap_or(path);
 

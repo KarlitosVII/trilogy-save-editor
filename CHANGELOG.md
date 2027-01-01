@@ -1,3 +1,11 @@
+## 2.2.3
+- macOS: Added a menu bar, so the copy, paste, undo, select all and quit shortcuts work.
+- macOS: Moved the databases inside the app so that it can be signed.
+
+## 2.2.2
+- MacOS: Native toolbar/window controls to prevent flashing in the app window.
+- Updated compilation instructions for Mac, to generate a standalone Apple Silicon application.
+
 ## 2.2.1
 - ME1LE: Fixed `bonus talents` abilities that did not appear in the HUD
 

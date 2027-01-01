@@ -56,14 +56,26 @@ async fn main() -> Result<()> {
     let args = parse_args();
 
     let event_loop = EventLoop::<rpc::Event>::with_user_event();
-    let window = WindowBuilder::new()
+    let builder = WindowBuilder::new()
         .with_title(format!("Trilogy Save Editor - v{} by Karlitos", env!("CARGO_PKG_VERSION")))
         .with_window_icon(load_icon())
         .with_min_inner_size(LogicalSize::new(600, 300))
         .with_inner_size(LogicalSize::new(1000, 700))
         .with_visible(false)
-        .with_decorations(false)
-        .build(&event_loop)?;
+        .with_decorations(cfg!(target_os = "macos"));
+
+    // macOS: native frame and buttons, drawn over TSE's own title bar
+    #[cfg(target_os = "macos")]
+    let builder = {
+        use wry::application::platform::macos::WindowBuilderExtMacOS;
+        builder
+            .with_titlebar_transparent(true)
+            .with_title_hidden(true)
+            .with_fullsize_content_view(true)
+            .with_menu(mac_menu())
+    };
+
+    let window = builder.build(&event_loop)?;
 
     let mut last_maximized_state = window.is_maximized();
 
@@ -109,6 +121,31 @@ async fn main() -> Result<()> {
 
     #[allow(unreachable_code)]
     Ok(())
+}
+
+// macOS takes its standard shortcuts (Cmd-C, Cmd-V, Cmd-Q...) from the menu bar
+#[cfg(target_os = "macos")]
+fn mac_menu() -> wry::application::menu::MenuBar {
+    use wry::application::menu::{MenuBar, MenuItem};
+
+    let mut app = MenuBar::new();
+    app.add_native_item(MenuItem::Hide);
+    app.add_native_item(MenuItem::Separator);
+    app.add_native_item(MenuItem::Quit);
+
+    let mut edit = MenuBar::new();
+    edit.add_native_item(MenuItem::Undo);
+    edit.add_native_item(MenuItem::Redo);
+    edit.add_native_item(MenuItem::Separator);
+    edit.add_native_item(MenuItem::Cut);
+    edit.add_native_item(MenuItem::Copy);
+    edit.add_native_item(MenuItem::Paste);
+    edit.add_native_item(MenuItem::SelectAll);
+
+    let mut menu = MenuBar::new();
+    menu.add_submenu("Trilogy Save Editor", true, app);
+    menu.add_submenu("Edit", true, edit);
+    menu
 }
 
 fn protocol(request: &http::Request) -> wry::Result<http::Response> {
