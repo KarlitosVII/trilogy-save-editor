@@ -104,7 +104,7 @@ cat > "$APP/Contents/Info.plist" <<'EOF'
     <key>CFBundleExecutable</key><string>trilogy-save-editor</string>
     <key>CFBundleIconFile</key><string>tse</string>
     <key>CFBundlePackageType</key><string>APPL</string>
-    <key>CFBundleShortVersionString</key><string>2.2.1</string>
+    <key>CFBundleShortVersionString</key><string>2.2.2</string>
     <key>NSHighResolutionCapable</key><true/>
 </dict>
 </plist>
