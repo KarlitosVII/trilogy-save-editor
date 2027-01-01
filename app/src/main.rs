@@ -72,6 +72,7 @@ async fn main() -> Result<()> {
             .with_titlebar_transparent(true)
             .with_title_hidden(true)
             .with_fullsize_content_view(true)
+            .with_menu(mac_menu())
     };
 
     let window = builder.build(&event_loop)?;
@@ -120,6 +121,31 @@ async fn main() -> Result<()> {
 
     #[allow(unreachable_code)]
     Ok(())
+}
+
+// macOS takes its standard shortcuts (Cmd-C, Cmd-V, Cmd-Q...) from the menu bar
+#[cfg(target_os = "macos")]
+fn mac_menu() -> wry::application::menu::MenuBar {
+    use wry::application::menu::{MenuBar, MenuItem};
+
+    let mut app = MenuBar::new();
+    app.add_native_item(MenuItem::Hide);
+    app.add_native_item(MenuItem::Separator);
+    app.add_native_item(MenuItem::Quit);
+
+    let mut edit = MenuBar::new();
+    edit.add_native_item(MenuItem::Undo);
+    edit.add_native_item(MenuItem::Redo);
+    edit.add_native_item(MenuItem::Separator);
+    edit.add_native_item(MenuItem::Cut);
+    edit.add_native_item(MenuItem::Copy);
+    edit.add_native_item(MenuItem::Paste);
+    edit.add_native_item(MenuItem::SelectAll);
+
+    let mut menu = MenuBar::new();
+    menu.add_submenu("Trilogy Save Editor", true, app);
+    menu.add_submenu("Edit", true, edit);
+    menu
 }
 
 fn protocol(request: &http::Request) -> wry::Result<http::Response> {
